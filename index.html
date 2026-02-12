@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Balikan Yuk 🥺</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9ecb, #ffd6f6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: fadeIn 1s ease;
+    }
+
+    h1 {
+        font-size: 28px;
+        color: #ff4fa3;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 15px;
+        border: none;
+        border-radius: 20px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yes {
+        background-color: #ff4fa3;
+        color: white;
+    }
+
+    #yes:hover {
+        transform: scale(1.1);
+    }
+
+    #no {
+        background-color: gray;
+        color: white;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .cute {
+        font-size: 60px;
+        animation: bounce 1s infinite;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    @keyframes bounce {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: floatUp 3s linear infinite;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-800px); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+    <h1>Mau balikan sama aku? 🥺💖</h1>
+    <button id="yes">Mau 💘</button>
+    <button id="no" disabled>Tidak Mau ❌</button>
+
+    <div id="cuteSection" class="hidden">
+        <div class="cute">🐻💞🐰</div>
+        <h2>YAY!!! Kita Balikan!!! 🎉💖</h2>
+    </div>
+</div>
+
+<script>
+    const yesBtn = document.getElementById("yes");
+    const cuteSection = document.getElementById("cuteSection");
+
+    yesBtn.addEventListener("click", () => {
+        cuteSection.classList.remove("hidden");
+        createHearts();
+    });
+
+    function createHearts() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.top = "100%";
+            heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
